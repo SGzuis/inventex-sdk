@@ -22,4 +22,30 @@ final class Payload
             return $value !== null;
         });
     }
+
+    /**
+     * A API exige decimal como número JSON e recusa "7.5" em texto. Texto
+     * numérico é convertido para não quebrar quem já passa string; o que não
+     * for numérico segue intacto para a API validar.
+     *
+     * @param  array<string, mixed>  $item
+     * @return array<string, mixed>
+     */
+    public static function withNumericQuantity(array $item): array
+    {
+        if (isset($item['product_quantity']) && is_string($item['product_quantity']) && is_numeric($item['product_quantity'])) {
+            $item['product_quantity'] = $item['product_quantity'] + 0;
+        }
+
+        return $item;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $items
+     * @return list<array<string, mixed>>
+     */
+    public static function withNumericQuantities(array $items): array
+    {
+        return array_map([self::class, 'withNumericQuantity'], $items);
+    }
 }

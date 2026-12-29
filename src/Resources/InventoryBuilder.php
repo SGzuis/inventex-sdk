@@ -197,7 +197,7 @@ final class InventoryBuilder
      */
     public function addMany(array $items): self
     {
-        $this->payload['items'] = array_merge(isset($this->payload['items']) ? $this->payload['items'] : [], $items);
+        $this->payload['items'] = array_merge(isset($this->payload['items']) ? $this->payload['items'] : [], Payload::withNumericQuantities($items));
 
         return $this;
     }
@@ -205,19 +205,21 @@ final class InventoryBuilder
     /**
      * Adiciona um item individualmente — alternativa a montar o array inteiro
      * via addMany() quando os itens são conhecidos aos poucos.
+     *
+     * @param  int|float|string|null  $quantity  enviado como número; decimal com ponto (7.5)
      */
-    public function item(string $position, ?string $product = null, ?string $quantity = null, ?array $variations = null): self
+    public function item(string $position, ?string $product = null, $quantity = null, ?array $variations = null): self
     {
         if (!isset($this->payload['items'])) {
             $this->payload['items'] = [];
         }
 
-        $this->payload['items'][] = Payload::withoutNulls([
+        $this->payload['items'][] = Payload::withNumericQuantity(Payload::withoutNulls([
             'position' => $position,
             'product' => $product,
             'product_quantity' => $quantity,
             'variations' => $variations,
-        ]);
+        ]));
 
         return $this;
     }

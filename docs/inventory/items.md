@@ -42,14 +42,14 @@ de [`update.md`](./update.md#trava-por-status)).
 
 ```php
 $inventory->items()->store()
-    ->item('A1', '7891000000001', null, '10')             // position, product, productDescription, quantity
-    ->item('A2', '7891000000002', 'Descrição', '5', ['Lote' => 'L2026-01'])
+    ->item('A1', '7891000000001', null, 10)             // position, product, productDescription, quantity
+    ->item('A2', '7891000000002', 'Descrição', 7.5, ['Lote' => 'L2026-01'])
     ->send();
 
 // ou com um array já pronto (útil pra lotes grandes/gerados dinamicamente)
 $items = [
-    ['position' => 'A1', 'product' => '7891000000001', 'product_quantity' => '10'],
-    ['position' => 'A2', 'product' => '7891000000002', 'product_quantity' => '5'],
+    ['position' => 'A1', 'product' => '7891000000001', 'product_quantity' => 10],
+    ['position' => 'A2', 'product' => '7891000000002', 'product_quantity' => 7.5],
 ];
 $inventory->items()->store()->addMany($items)->send();
 ```
@@ -59,8 +59,8 @@ $inventory->items()->store()->addMany($items)->send();
 | `position` | ✅ |
 | `product` | |
 | `product_description` | |
-| `product_quantity` | numérico, mínimo 0 |
-| `variations` | array, chaves = nome de cada variação declarada na criação do inventário |
+| `product_quantity` | `int` ou `float` (`7.5`), mínimo 0. Texto numérico (`'7.5'`) é convertido pelo SDK; com vírgula (`'7,5'`) a API responde 422 |
+| `variations` | array (variação `number`: decimal como `float`, não texto), chaves = nome de cada variação declarada na criação do inventário |
 
 ### Resposta
 
@@ -82,7 +82,7 @@ Mesma permissão de criar (papel + inventário `pending`).
 
 ```php
 // update(position, product, productDescription, quantity)
-$inventory->items()->find($itemUuid)->update('A1', '7891000000001', null, '20');
+$inventory->items()->find($itemUuid)->update('A1', '7891000000001', null, 20);
 ```
 
 `position`, `product` e `product_quantity` são obrigatórios nesta ação —

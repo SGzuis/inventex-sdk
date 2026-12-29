@@ -57,8 +57,8 @@ chamadas).
 | `position` | ✅ |
 | `product` | |
 | `product_description` | |
-| `product_quantity` | numérico, mínimo 0 |
-| `variations` | array, chaves = `name` de cada variação declarada acima |
+| `product_quantity` | `int` ou `float` (`7.5`), mínimo 0. Texto numérico (`'7.5'`) é convertido pelo SDK; com vírgula (`'7,5'`) a API responde 422 |
+| `variations` | array (variação `number`: decimal como `float`, não texto), chaves = `name` de cada variação declarada acima |
 
 ## Exemplo
 
